@@ -1,0 +1,50 @@
+"""Shift2Family: empfängt Pläne aus der App Shift2Family von Webservice Firlus."""
+
+from __future__ import annotations
+
+from homeassistant.components import webhook
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import CONF_WEBHOOK_ID
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.device_registry import DeviceEntry
+from homeassistant.helpers.event import async_track_time_change
+
+from .const import DOMAIN, FAMILY, PLATFORMS
+from .hub import PlanHub
+from .websocket import async_register
+
+type FirlusConfigEntry = ConfigEntry[PlanHub]
+
+
+async def async_setup_entry(hass: HomeAssistant, entry: FirlusConfigEntry) -> bool:
+    """Richtet die Integration ein."""
+    hub = PlanHub(hass, entry.entry_id)
+    await hub.async_load()
+    entry.runtime_data = hub
+    async_register(hass)
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    webhook_id = entry.data[CONF_WEBHOOK_ID]
+    webhook.async_register(hass, DOMAIN, entry.title, webhook_id, hub.async_handle_webhook, allowed_methods=["POST"])
+    entry.async_on_unload(lambda: webhook.async_unregister(hass, webhook_id))
+    # Tageswechsel, Dienstbeginn und Feierabend
+    entry.async_on_unload(async_track_time_change(hass, hub.async_notify, second=0))
+    return True
+
+
+async def async_unload_entry(hass: HomeAssistant, entry: FirlusConfigEntry) -> bool:
+    """Entlädt die Integration."""
+    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: FirlusConfigEntry) -> None:
+    """Löscht die gespeicherten Pläne."""
+    await PlanHub(hass, entry.entry_id).async_remove()
+
+
+async def async_remove_config_entry_device(hass: HomeAssistant, entry: FirlusConfigEntry, device: DeviceEntry) -> bool:
+    """Erlaubt das Löschen einzelner Personen."""
+    plan_id = next((i[1] for i in device.identifiers if i[0] == DOMAIN), None)
+    if plan_id is None or plan_id == FAMILY:
+        return False
+    await entry.runtime_data.async_forget(plan_id)
+    return True

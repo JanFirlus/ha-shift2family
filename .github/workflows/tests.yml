@@ -1,0 +1,29 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly, to catch breaking Home Assistant releases without a push.
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      # Pins the matching Home Assistant release.
+      - run: pip install pytest-homeassistant-custom-component
+      # The plugin needs the exact version Home Assistant pins, pip alone picks a newer one.
+      - run: pip install habluetooth -c "$(python -c 'import pathlib, homeassistant; print(pathlib.Path(homeassistant.__file__).parent / "package_constraints.txt")')"
+      - run: pip show homeassistant | grep '^Version'
+      - run: pytest

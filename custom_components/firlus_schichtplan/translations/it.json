@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configura Shift2Family",
+        "description": "Copia uno degli indirizzi e incollalo nell’app in Impostazioni › Home Assistant. Conferma qui con OK prima di connetterti.\n\n**A casa e fuori**\n`{external}`\n\n**Solo sulla rete domestica**\n`{internal}`\n\nProteggi questo indirizzo come una password."
+      },
+      "reconfigure": {
+        "title": "Indirizzo del webhook",
+        "description": "Incolla questo indirizzo nell’app.\n\n**A casa e fuori**\n`{external}`\n\n**Solo sulla rete domestica**\n`{internal}`\n\nProteggi questo indirizzo come una password."
+      }
+    },
+    "abort": {
+      "shown": "Nessuna modifica effettuata."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "schicht_heute": {
+        "name": "Turno di oggi"
+      },
+      "schicht_morgen": {
+        "name": "Turno di domani"
+      },
+      "naechster_dienst": {
+        "name": "Prossimo turno"
+      },
+      "feierabend": {
+        "name": "Fine turno"
+      },
+      "letzte_uebertragung": {
+        "name": "Ultimo invio"
+      }
+    },
+    "binary_sensor": {
+      "frei": {
+        "name": "Riposo"
+      },
+      "urlaub": {
+        "name": "Ferie"
+      },
+      "dienstreise": {
+        "name": "Trasferta"
+      },
+      "gemeinsam_frei": {
+        "name": "Giorni liberi in comune"
+      }
+    },
+    "calendar": {
+      "kalender": {
+        "name": "Calendario"
+      },
+      "familienplaner": {
+        "name": "Calendario familiare"
+      }
+    }
+  }
+}

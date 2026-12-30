@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Shift2Family einrichten",
+        "description": "Kopieren Sie eine der Adressen und fügen Sie sie in der App unter Einstellungen › Home Assistant ein.\n\n**Für unterwegs und zu Hause (empfohlen)**\n`{external}`\n\n**Nur im Heimnetz**\n`{internal}`\n\nBehandeln Sie die Adresse wie ein Passwort. Mit OK wird die Integration angelegt; erst danach funktioniert die Verbindung aus der App."
+      },
+      "reconfigure": {
+        "title": "Webhook-Adresse",
+        "description": "Diese Adresse gehört in die App.\n\n**Für unterwegs und zu Hause**\n`{external}`\n\n**Nur im Heimnetz**\n`{internal}`\n\nBehandeln Sie sie wie ein Passwort."
+      }
+    },
+    "abort": {
+      "shown": "Es wurde nichts geändert."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "schicht_heute": {
+        "name": "Schicht heute"
+      },
+      "schicht_morgen": {
+        "name": "Schicht morgen"
+      },
+      "naechster_dienst": {
+        "name": "Nächster Dienst"
+      },
+      "feierabend": {
+        "name": "Feierabend"
+      },
+      "letzte_uebertragung": {
+        "name": "Letzte Übertragung"
+      }
+    },
+    "binary_sensor": {
+      "frei": {
+        "name": "Frei"
+      },
+      "urlaub": {
+        "name": "Urlaub"
+      },
+      "dienstreise": {
+        "name": "Dienstreise"
+      },
+      "gemeinsam_frei": {
+        "name": "Gemeinsam frei"
+      }
+    },
+    "calendar": {
+      "kalender": {
+        "name": "Kalender"
+      },
+      "familienplaner": {
+        "name": "Familienplaner"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "domain": "firlus_schichtplan",
+  "name": "Shift2Family",
+  "categories": ["productivity_information.calendars_todos"],
+  "codeowners": [
+    "@JanFirlus"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "http",
+    "webhook",
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/JanFirlus/ha-shift2family",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/JanFirlus/ha-shift2family/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.1.1"
+}
