@@ -39,6 +39,9 @@
       "urlaub": {
         "name": "Urlaub"
       },
+      "sonderurlaub": {
+        "name": "Sonderurlaub"
+      },
       "dienstreise": {
         "name": "Dienstreise"
       },

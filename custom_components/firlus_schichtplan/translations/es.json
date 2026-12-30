@@ -39,6 +39,9 @@
       "urlaub": {
         "name": "Vacaciones"
       },
+      "sonderurlaub": {
+        "name": "Permiso especial"
+      },
       "dienstreise": {
         "name": "Viaje de trabajo"
       },

@@ -39,6 +39,9 @@
       "urlaub": {
         "name": "Ferie"
       },
+      "sonderurlaub": {
+        "name": "Permesso speciale"
+      },
       "dienstreise": {
         "name": "Trasferta"
       },

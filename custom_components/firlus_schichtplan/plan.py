@@ -121,11 +121,11 @@ class Plan:
         return any(i.kind == "event" and i.category == category and i.covers(day) for i in self.items)
 
     def is_free(self, day: date) -> bool | None:
-        """Wie in der App: kein Dienstbeginn, keine Dienstreise, Schulung oder Bildungsurlaub; Urlaub ist immer frei.
+        """Wie in der App: kein Dienstbeginn, keine Dienstreise, Schulung oder Bildungsurlaub; Urlaub und Sonderurlaub sind immer frei.
 
         None, wenn der Schichtplan für diesen Tag nicht gepflegt ist.
         """
-        if self.has("vacation", day):
+        if self.has("vacation", day) or self.has("specialLeave", day):
             return True
         if any(self.has(c, day) for c in ("travel", "training", "educationalLeave")):
             return False

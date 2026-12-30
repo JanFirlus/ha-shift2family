@@ -39,6 +39,9 @@
       "urlaub": {
         "name": "Congés"
       },
+      "sonderurlaub": {
+        "name": "Congé exceptionnel"
+      },
       "dienstreise": {
         "name": "Déplacement professionnel"
       },

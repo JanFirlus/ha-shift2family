@@ -39,6 +39,9 @@
       "urlaub": {
         "name": "Vacation"
       },
+      "sonderurlaub": {
+        "name": "Special leave"
+      },
       "dienstreise": {
         "name": "Business trip"
       },
