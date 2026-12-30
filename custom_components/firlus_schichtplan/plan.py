@@ -98,8 +98,19 @@ class Plan:
     updated_at: datetime
     items: tuple[Item, ...]
 
-    def shift_on(self, day: date) -> Item | None:
-        return next((i for i in self.items if i.kind == "shift" and i.first_day == day), None)
+    def shifts_on(self, day: date) -> list[Item]:
+        """Alle Schichten, die an diesem Tag beginnen; an einem Tag sind mehrere Einsätze möglich."""
+        found = [i for i in self.items if i.kind == "shift" and i.first_day == day]
+        return sorted(found, key=lambda i: i.start) if all(i.is_work for i in found) else found
+
+    def end_of_work(self, now: datetime, tz: tzinfo) -> datetime | None:
+        """Ende des letzten Einsatzes am Tag des laufenden, sonst des nächsten Dienstes."""
+        current = min(
+            (i for i in self.items if i.is_work and i.bounds(tz)[1] > now), key=lambda i: i.bounds(tz), default=None
+        )
+        if current is None:
+            return None
+        return max(i.bounds(tz)[1] for i in self.shifts_on(current.first_day) if i.is_work)
 
     def shifts_from(self, now: datetime, tz: tzinfo) -> list[tuple[datetime, datetime]]:
         """Laufende und künftige Dienste mit Uhrzeit, nach Beginn sortiert."""
@@ -118,9 +129,9 @@ class Plan:
             return True
         if self.has("travel", day):
             return False
-        shift = self.shift_on(day)
-        if shift is not None:
-            return not shift.is_work
+        shifts = self.shifts_on(day)
+        if shifts:
+            return not any(i.is_work for i in shifts)
         days = [i.first_day for i in self.items if i.kind == "shift"]
         return True if days and min(days) <= day <= max(days) else None
 
