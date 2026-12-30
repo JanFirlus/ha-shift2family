@@ -1,0 +1,13 @@
+[project]
+name = "ha-shift2family"
+version = "0"
+description = "Test setup for the Shift2Family integration. The version lives in manifest.json."
+requires-python = ">=3.14"
+
+[tool.setuptools]
+packages = []
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]

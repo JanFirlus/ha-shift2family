@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configurer Shift2Family",
+        "description": "Copiez une adresse dans Réglages › Home Assistant de l’app. Validez ici avant de vous connecter.\n\n**À domicile et en déplacement**\n`{external}`\n\n**Réseau local uniquement**\n`{internal}`\n\nGardez cette adresse secrète comme un mot de passe."
+      },
+      "reconfigure": {
+        "title": "URL du webhook",
+        "description": "Collez cette adresse dans l’app.\n\n**À domicile et en déplacement**\n`{external}`\n\n**Réseau local uniquement**\n`{internal}`\n\nGardez cette adresse secrète comme un mot de passe."
+      }
+    },
+    "abort": {
+      "shown": "Aucune modification."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "schicht_heute": {
+        "name": "Poste du jour"
+      },
+      "schicht_morgen": {
+        "name": "Poste de demain"
+      },
+      "naechster_dienst": {
+        "name": "Prochain poste"
+      },
+      "feierabend": {
+        "name": "Fin du poste"
+      },
+      "letzte_uebertragung": {
+        "name": "Dernier envoi"
+      }
+    },
+    "binary_sensor": {
+      "frei": {
+        "name": "Repos"
+      },
+      "urlaub": {
+        "name": "Congés"
+      },
+      "dienstreise": {
+        "name": "Déplacement professionnel"
+      },
+      "gemeinsam_frei": {
+        "name": "Repos en commun"
+      }
+    },
+    "calendar": {
+      "kalender": {
+        "name": "Calendrier"
+      },
+      "familienplaner": {
+        "name": "Planning familial"
+      }
+    }
+  }
+}

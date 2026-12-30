@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Shift2Family",
+        "description": "Copy one of the addresses and paste it into the app under Settings › Home Assistant.\n\n**At home and away (recommended)**\n`{external}`\n\n**Home network only**\n`{internal}`\n\nTreat the address like a password. OK creates the integration; the app can connect only after that."
+      },
+      "reconfigure": {
+        "title": "Webhook address",
+        "description": "This address belongs in the app.\n\n**At home and away**\n`{external}`\n\n**Home network only**\n`{internal}`\n\nTreat it like a password."
+      }
+    },
+    "abort": {
+      "shown": "Nothing was changed."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "schicht_heute": {
+        "name": "Shift today"
+      },
+      "schicht_morgen": {
+        "name": "Shift tomorrow"
+      },
+      "naechster_dienst": {
+        "name": "Next shift"
+      },
+      "feierabend": {
+        "name": "End of shift"
+      },
+      "letzte_uebertragung": {
+        "name": "Last transfer"
+      }
+    },
+    "binary_sensor": {
+      "frei": {
+        "name": "Day off"
+      },
+      "urlaub": {
+        "name": "Vacation"
+      },
+      "dienstreise": {
+        "name": "Business trip"
+      },
+      "gemeinsam_frei": {
+        "name": "Everyone off"
+      }
+    },
+    "calendar": {
+      "kalender": {
+        "name": "Calendar"
+      },
+      "familienplaner": {
+        "name": "Family planner"
+      }
+    }
+  }
+}

@@ -1,0 +1,134 @@
+# Shift2Family for Home Assistant
+
+Brings the shift plans of the Shift2Family app into Home Assistant: calendars,
+sensors for automations and the data for the
+[Shift2Family card](https://github.com/JanFirlus/ha-schichtplan-card).
+
+[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+
+> The Shift2Family app for iPhone is **currently in testing** and not yet in the
+> App Store. Sending to Home Assistant needs **Plus** or **Family** in the app.
+>
+> Without the app, import plans from a calendar link, an `.ics` file or text with
+> [Shift2Family ICS](https://github.com/JanFirlus/ha_schichtplan). Both
+> integrations can run side by side.
+
+## Installation
+
+Needs Home Assistant 2025.3 or later.
+
+### Home Assistant 2026.11 or later: Marketplace
+
+HACS is built into Home Assistant as the **Marketplace** since 2026.11.
+
+[![Open in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=JanFirlus&repository=ha-shift2family&category=integration)
+
+Or open **Settings › Marketplace › Add from link** and enter
+`https://github.com/JanFirlus/ha-shift2family`. Home Assistant asks for a
+GitHub connection the first time. Then install **Shift2Family** and restart Home Assistant
+if it asks for it.
+
+### Home Assistant 2026.10 or earlier: HACS
+
+HACS → ⋮ → Custom repositories → add `https://github.com/JanFirlus/ha-shift2family`
+as type **Integration**, then install **Shift2Family** and restart Home Assistant
+if it asks for it.
+
+### Manual
+
+Copy `custom_components/firlus_schichtplan` to `config/custom_components/` and
+restart Home Assistant.
+
+If you copied the folder by hand before, install it from the Marketplace or HACS
+over the existing one and restart Home Assistant. Do not delete the integration under **Devices & services**: address,
+entities and plans stay as they are.
+
+## Connect the app
+
+1. In Home Assistant, open **Settings › Devices & services › Add integration**
+   and choose **Shift2Family**.
+2. Copy one of the two addresses. The first works at home and away and needs an
+   external `https://` address for Home Assistant; the second works only in your
+   home network. "–" means that Home Assistant has no such address, see
+   **Settings › System › Network**.
+3. Confirm with **OK**. The address works only after that.
+4. In the app, open **Settings › Home Assistant**, paste the address and tap
+   **Connect and test**. The app sends a test message without any plan data, then
+   shows the recipient and what will be transferred.
+5. Confirm. The app sends the plan and reports **Connected**.
+
+To see the address again, for example for your partner's iPhone, open the
+integration and choose **⋮ › Reconfigure**. Every device can use the same address.
+
+The app sends about 5 seconds after a change and every 30 minutes while it is
+open. When it is closed, iOS decides when it runs. Each transfer covers 31 days
+back and 400 days ahead, so Home Assistant keeps working with the right plan in
+between.
+
+## Entities
+
+Example for a person called Thomas. Entity IDs are the same in every language and
+stay when the person is renamed.
+
+| Entity | Content |
+|---|---|
+| `sensor.thomas_schicht_heute`, `sensor.thomas_schicht_morgen` | Name of the shift today and tomorrow, start and end as attributes `beginn` and `ende` |
+| `sensor.thomas_naechster_dienst` | Start of the next shift (timestamp) |
+| `sensor.thomas_feierabend` | End of the current, otherwise of the next shift (timestamp) |
+| `binary_sensor.thomas_frei`, `_urlaub`, `_dienstreise` | Day off, vacation, business trip today |
+| `calendar.thomas_kalender` | Shifts and events of the person |
+| `calendar.familienplaner` | All transferred persons |
+| `binary_sensor.familie_gemeinsam_frei` | Everyone is off today (needs Family) |
+| `sensor.familie_letzte_uebertragung` | Last transfer (timestamp) |
+
+Example: turn on the heating 45 minutes before the next shift.
+
+```yaml
+triggers:
+  - trigger: time
+    at:
+      entity_id: sensor.thomas_naechster_dienst
+      offset: "-00:45:00"
+actions:
+  - action: climate.turn_on
+    target:
+      entity_id: climate.bathroom
+```
+
+## Privacy
+
+- The integration only receives. It has no services, no editable calendars and
+  sends nothing to the app or anyone else.
+- The address is a secret like a password: whoever knows it can send plans.
+  Nobody can read plans with it.
+- The last received plan is stored in Home Assistant's own storage and is part of
+  its backups. Deleting the integration deletes it.
+- Private events stay in the app.
+
+## Troubleshooting
+
+| Message in the app | What to do |
+|---|---|
+| Home Assistant is unreachable. | Check that the iPhone can open Home Assistant at this address |
+| No Shift2Family integration found. Check the webhook URL. | Confirm the dialog in Home Assistant with OK, or copy the address again |
+| Outside your home network, use https://. | Use the external `https://` address |
+| This address redirects. Enter the final webhook URL. | Enter the final address, usually `https://` instead of `http://` |
+
+## Development
+
+```bash
+pip install pytest-homeassistant-custom-component   # needs Python 3.14
+pip install habluetooth -c "$(python -c 'import pathlib, homeassistant; print(pathlib.Path(homeassistant.__file__).parent / "package_constraints.txt")')"
+pytest
+```
+
+`tests/payload.json` is an original message of the app with made-up people. The
+app identifies the integration by its domain `firlus_schichtplan` and by the
+answers of the webhook, so both must stay as they are.
+
+To release, raise `version` in `manifest.json` in a pull request, merge it and run
+**Actions → Release → Run workflow** on `main`.
+
+## License
+
+MIT, see [`LICENSE`](LICENSE).
