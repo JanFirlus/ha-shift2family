@@ -42,6 +42,12 @@
       "dienstreise": {
         "name": "Trasferta"
       },
+      "schulung": {
+        "name": "Formazione"
+      },
+      "bildungsurlaub": {
+        "name": "Permesso studio"
+      },
       "gemeinsam_frei": {
         "name": "Giorni liberi in comune"
       }

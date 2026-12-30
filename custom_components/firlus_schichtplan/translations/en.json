@@ -42,6 +42,12 @@
       "dienstreise": {
         "name": "Business trip"
       },
+      "schulung": {
+        "name": "Training"
+      },
+      "bildungsurlaub": {
+        "name": "Educational leave"
+      },
       "gemeinsam_frei": {
         "name": "Everyone off"
       }

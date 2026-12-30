@@ -42,6 +42,12 @@
       "dienstreise": {
         "name": "Viaje de trabajo"
       },
+      "schulung": {
+        "name": "Formación"
+      },
+      "bildungsurlaub": {
+        "name": "Permiso de formación"
+      },
       "gemeinsam_frei": {
         "name": "Días libres en común"
       }

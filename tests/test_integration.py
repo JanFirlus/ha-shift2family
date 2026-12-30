@@ -92,6 +92,23 @@ async def test_app_daten_werden_zu_entitaeten(hass, post, freezer):
     assert (str(events[-1].start), str(events[-1].end)) == ("2026-03-04", "2026-03-07")
 
 
+async def test_schulung_und_bildungsurlaub(hass, post, freezer):
+    """Beides ist nicht frei, auch wenn im Plan „Frei“ steht; für Krankheit gibt es keine Entität."""
+    freezer.move_to(datetime(2026, 3, 3, 8, 0, tzinfo=TZ))
+    _, hook = await add(hass)
+    for category, key in (("training", "schulung"), ("educationalLeave", "bildungsurlaub"), ("sick", None)):
+        payload = json.loads(json.dumps(PAYLOAD))
+        payload["plans"][0]["items"].append({
+            "uid": "sonderfall", "kind": "event", "category": category, "title": "Test", "allDay": True,
+            "start": "2026-03-03", "end": "2026-03-04", "location": "", "note": "",
+        })
+        assert (await post(hook, payload))[0] == 200
+        await hass.async_block_till_done()
+        on = {k for k in ("frei", "schulung", "bildungsurlaub") if hass.states.get(f"binary_sensor.thomas_{k}").state == "on"}
+        assert on == ({key} if key else {"frei"}), category
+    assert not [s for s in hass.states.async_entity_ids() if "krank" in s]
+
+
 async def test_karte_liest_plan(hass, post, hass_ws_client):
     """Was die Shift2Family-Karte abfragt: Einträge mit Farbe, freie und unbekannte Tage."""
     entry, hook = await add(hass)

@@ -75,7 +75,7 @@ stay when the person is renamed.
 | `sensor.thomas_schicht_heute`, `sensor.thomas_schicht_morgen` | Name of the shift today and tomorrow, start and end as attributes `beginn` and `ende`. With several work periods on one day the state lists all names, `beginn` and `ende` span the day and `einsaetze` holds each period |
 | `sensor.thomas_naechster_dienst` | Start of the next shift (timestamp) |
 | `sensor.thomas_feierabend` | End of the current, otherwise of the next shift; with several work periods the end of the last one that day (timestamp) |
-| `binary_sensor.thomas_frei`, `_urlaub`, `_dienstreise` | Day off, vacation, business trip today |
+| `binary_sensor.thomas_frei`, `_urlaub`, `_dienstreise`, `_schulung`, `_bildungsurlaub` | Day off, vacation, business trip, training, educational leave today |
 | `calendar.thomas_kalender` | Shifts and events of the person |
 | `calendar.familienplaner` | All transferred persons |
 | `binary_sensor.familie_gemeinsam_frei` | Everyone is off today (needs Family) |
@@ -103,7 +103,8 @@ actions:
   Nobody can read plans with it.
 - The last received plan is stored in Home Assistant's own storage and is part of
   its backups. Deleting the integration deletes it.
-- Private events stay in the app.
+- Private events stay in the app. Sick days (own or child) are private by default, so
+  Home Assistant keeps showing the planned shift. There is no entity for them.
 
 ## Troubleshooting
 
