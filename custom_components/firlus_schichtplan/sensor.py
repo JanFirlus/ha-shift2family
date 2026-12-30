@@ -37,27 +37,29 @@ async def async_setup_entry(
 
 
 class ShiftSensor(PersonEntity, SensorEntity):
-    """Name der Schicht eines Tages."""
+    """Name der Schicht eines Tages, bei mehreren Einsätzen alle Namen."""
 
     def __init__(self, hub: PlanHub, plan: Plan, key: str, offset: int) -> None:
         super().__init__(hub, plan, "sensor", key)
         self._offset = offset
 
     @property
-    def _shift(self) -> Item | None:
-        return self.plan.shift_on(dt_util.now().date() + timedelta(days=self._offset)) if self.plan else None
+    def _shifts(self) -> list[Item]:
+        return self.plan.shifts_on(dt_util.now().date() + timedelta(days=self._offset)) if self.plan else []
 
     @property
     def native_value(self) -> str:
-        return self._shift.title[:255] if self._shift else NO_SHIFT
+        return ", ".join(i.title for i in self._shifts)[:255] or NO_SHIFT
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        shift = self._shift
-        if shift is None or not shift.is_work:
-            return {"beginn": None, "ende": None}
-        start, end = shift.bounds(dt_util.get_default_time_zone())
-        return {"beginn": start.isoformat(), "ende": end.isoformat()}
+        tz = dt_util.get_default_time_zone()
+        work = [(i.title, *i.bounds(tz)) for i in self._shifts if i.is_work]
+        return {
+            "beginn": work[0][1].isoformat() if work else None,
+            "ende": work[-1][2].isoformat() if work else None,
+            "einsaetze": [{"name": name, "beginn": start.isoformat(), "ende": end.isoformat()} for name, start, end in work],
+        }
 
 
 class NextShift(PersonEntity, SensorEntity):
@@ -73,14 +75,13 @@ class NextShift(PersonEntity, SensorEntity):
 
 
 class ShiftEnd(PersonEntity, SensorEntity):
-    """Ende des laufenden, sonst des nächsten Dienstes."""
+    """Ende des laufenden, sonst des nächsten Dienstes; bei mehreren Einsätzen das Ende des letzten."""
 
     _attr_device_class = SensorDeviceClass.TIMESTAMP
 
     @property
     def native_value(self) -> datetime | None:
-        shifts = self.plan.shifts_from(dt_util.now(), dt_util.get_default_time_zone()) if self.plan else []
-        return shifts[0][1] if shifts else None
+        return self.plan.end_of_work(dt_util.now(), dt_util.get_default_time_zone()) if self.plan else None
 
 
 class LastTransfer(FamilyEntity, SensorEntity):

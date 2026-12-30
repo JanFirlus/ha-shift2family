@@ -230,3 +230,29 @@ async def test_sprache_aendert_nur_die_namen(hass, post, language, name):
     assert hass.states.get("sensor.thomas_schicht_heute").name == name
     for fixed in ("binary_sensor.familie_gemeinsam_frei", "calendar.familienplaner", "calendar.thomas_kalender"):
         assert hass.states.get(fixed) is not None, fixed
+
+
+async def test_mehrere_einsaetze_am_tag(hass, post, freezer):
+    freezer.move_to(datetime(2026, 3, 10, 8, 0, tzinfo=TZ))
+    _, hook = await add(hass)
+    body = json.loads(json.dumps(PAYLOAD))
+    shift = lambda n, title, start, end: {
+        "uid": f"id-45-shift-2026-03-10{n}", "kind": "shift", "category": title, "title": title, "allDay": False,
+        "start": f"2026-03-10T{start}:00", "end": f"2026-03-10T{end}:00", "location": "", "note": "",
+    }
+    body["plans"][0]["items"] = [
+        shift("", "Home Office", "07:00", "09:00"), shift("-2", "Vor Ort", "10:00", "14:00"), shift("-3", "Home Office", "15:00", "17:00"),
+    ]
+    assert (await post(hook, body))[0] == 200
+    today = hass.states.get("sensor.thomas_schicht_heute")
+    assert today.state == "Home Office, Vor Ort, Home Office"
+    assert (today.attributes["beginn"], today.attributes["ende"]) == ("2026-03-10T07:00:00+01:00", "2026-03-10T17:00:00+01:00")
+    assert [e["name"] for e in today.attributes["einsaetze"]] == ["Home Office", "Vor Ort", "Home Office"]
+    assert hass.states.get("binary_sensor.thomas_frei").state == "off"
+    # Im ersten Einsatz, in der Pause und im letzten: Feierabend ist immer das Ende des letzten
+    for hour, following in [(8, "2026-03-10T09:00:00+00:00"), (9, "2026-03-10T09:00:00+00:00"), (16, "unknown")]:
+        freezer.move_to(datetime(2026, 3, 10, hour, 30, tzinfo=TZ))
+        async_fire_time_changed(hass, datetime(2026, 3, 10, hour, 30, tzinfo=TZ))
+        await hass.async_block_till_done()
+        assert hass.states.get("sensor.thomas_feierabend").state == "2026-03-10T16:00:00+00:00", hour
+        assert hass.states.get("sensor.thomas_naechster_dienst").state == following, hour
