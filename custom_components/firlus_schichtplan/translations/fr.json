@@ -39,8 +39,17 @@
       "urlaub": {
         "name": "Congés"
       },
+      "sonderurlaub": {
+        "name": "Congé exceptionnel"
+      },
       "dienstreise": {
         "name": "Déplacement professionnel"
+      },
+      "schulung": {
+        "name": "Formation"
+      },
+      "bildungsurlaub": {
+        "name": "Congé de formation"
       },
       "gemeinsam_frei": {
         "name": "Repos en commun"

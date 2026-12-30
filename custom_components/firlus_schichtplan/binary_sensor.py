@@ -1,4 +1,4 @@
-"""Frei, Urlaub, Dienstreise und gemeinsam frei."""
+"""Frei, Urlaub, Sonderurlaub, Dienstreise, Schulung, Bildungsurlaub und gemeinsam frei."""
 
 from __future__ import annotations
 
@@ -24,7 +24,10 @@ async def async_setup_entry(
         lambda hub, plan: [
             FreeToday(hub, plan, "binary_sensor", "frei"),
             CategoryToday(hub, plan, "urlaub", "vacation"),
+            CategoryToday(hub, plan, "sonderurlaub", "specialLeave"),
             CategoryToday(hub, plan, "dienstreise", "travel"),
+            CategoryToday(hub, plan, "schulung", "training"),
+            CategoryToday(hub, plan, "bildungsurlaub", "educationalLeave"),
         ],
     )
 

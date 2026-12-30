@@ -39,8 +39,17 @@
       "urlaub": {
         "name": "Urlaub"
       },
+      "sonderurlaub": {
+        "name": "Sonderurlaub"
+      },
       "dienstreise": {
         "name": "Dienstreise"
+      },
+      "schulung": {
+        "name": "Schulung"
+      },
+      "bildungsurlaub": {
+        "name": "Bildungsurlaub"
       },
       "gemeinsam_frei": {
         "name": "Gemeinsam frei"
