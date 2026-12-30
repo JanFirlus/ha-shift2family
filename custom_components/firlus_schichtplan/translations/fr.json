@@ -7,11 +7,18 @@
       },
       "reconfigure": {
         "title": "URL du webhook",
-        "description": "Collez cette adresse dans l’app.\n\n**À domicile et en déplacement**\n`{external}`\n\n**Réseau local uniquement**\n`{internal}`\n\nGardez cette adresse secrète comme un mot de passe."
+        "description": "Collez cette adresse dans l’app.\n\n**À domicile et en déplacement**\n`{external}`\n\n**Réseau local uniquement**\n`{internal}`\n\n**Synchronisation familiale**\nL’application trouve cette adresse elle-même. Les autres membres la reçoivent avec l’invitation depuis l’application.\n`{sync_external}`\n`{sync_internal}`\n\nTraitez les deux comme un mot de passe.",
+        "data": {
+          "reset_sync": "Nouvelle adresse pour la synchronisation familiale"
+        },
+        "data_description": {
+          "reset_sync": "Supprime tous les paquets enregistrés. Tous les membres devront ensuite être invités à nouveau, par exemple si quelqu’un quitte le groupe."
+        }
       }
     },
     "abort": {
-      "shown": "Aucune modification."
+      "shown": "Aucune modification.",
+      "sync_reset": "La synchronisation familiale a une nouvelle adresse. Invitez à nouveau les membres dans l’application."
     }
   },
   "entity": {

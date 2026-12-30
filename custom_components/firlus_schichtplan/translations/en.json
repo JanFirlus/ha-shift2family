@@ -6,12 +6,19 @@
         "description": "Copy one of the addresses and paste it into the app under Settings › Home Assistant.\n\n**At home and away (recommended)**\n`{external}`\n\n**Home network only**\n`{internal}`\n\nTreat the address like a password. OK creates the integration; the app can connect only after that."
       },
       "reconfigure": {
-        "title": "Webhook address",
-        "description": "This address belongs in the app.\n\n**At home and away**\n`{external}`\n\n**Home network only**\n`{internal}`\n\nTreat it like a password."
+        "title": "Webhook addresses",
+        "description": "This address belongs in the app.\n\n**At home and away**\n`{external}`\n\n**Home network only**\n`{internal}`\n\n**Family sync**\nThe app finds this address itself. Other members get it with the invitation from the app.\n`{sync_external}`\n`{sync_internal}`\n\nTreat both like a password.",
+        "data": {
+          "reset_sync": "New address for family sync"
+        },
+        "data_description": {
+          "reset_sync": "Deletes all stored packages. All members must then be invited again, for example after someone leaves the group."
+        }
       }
     },
     "abort": {
-      "shown": "Nothing was changed."
+      "shown": "Nothing was changed.",
+      "sync_reset": "Family sync has a new address. Invite the members again in the app."
     }
   },
   "entity": {

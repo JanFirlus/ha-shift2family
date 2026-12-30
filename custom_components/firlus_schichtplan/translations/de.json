@@ -6,12 +6,19 @@
         "description": "Kopieren Sie eine der Adressen und fügen Sie sie in der App unter Einstellungen › Home Assistant ein.\n\n**Für unterwegs und zu Hause (empfohlen)**\n`{external}`\n\n**Nur im Heimnetz**\n`{internal}`\n\nBehandeln Sie die Adresse wie ein Passwort. Mit OK wird die Integration angelegt; erst danach funktioniert die Verbindung aus der App."
       },
       "reconfigure": {
-        "title": "Webhook-Adresse",
-        "description": "Diese Adresse gehört in die App.\n\n**Für unterwegs und zu Hause**\n`{external}`\n\n**Nur im Heimnetz**\n`{internal}`\n\nBehandeln Sie sie wie ein Passwort."
+        "title": "Webhook-Adressen",
+        "description": "Diese Adresse gehört in die App.\n\n**Für unterwegs und zu Hause**\n`{external}`\n\n**Nur im Heimnetz**\n`{internal}`\n\n**Familienabgleich**\nDie App findet diese Adresse selbst. Weitere Mitglieder erhalten sie mit der Einladung aus der App.\n`{sync_external}`\n`{sync_internal}`\n\nBehandeln Sie beide wie ein Passwort.",
+        "data": {
+          "reset_sync": "Neue Adresse für den Familienabgleich"
+        },
+        "data_description": {
+          "reset_sync": "Löscht alle abgelegten Pakete. Danach müssen alle Mitglieder neu eingeladen werden, zum Beispiel wenn jemand die Gruppe verlässt."
+        }
       }
     },
     "abort": {
-      "shown": "Es wurde nichts geändert."
+      "shown": "Es wurde nichts geändert.",
+      "sync_reset": "Die Adresse für den Familienabgleich ist neu. Laden Sie die Mitglieder in der App erneut ein."
     }
   },
   "entity": {
