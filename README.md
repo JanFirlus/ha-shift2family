@@ -60,6 +60,21 @@ entities and plans stay as they are.
 To see the address again, for example for your partner's iPhone, open the
 integration and choose **⋮ › Reconfigure**. Every device can use the same address.
 
+## Family sync
+
+From version 1.4.0 the integration can also pass changes between the phones of a
+family group. The app needs a version that supports it. One Home Assistant per
+family is enough; the other members need only the app and an invitation.
+
+- Each phone stores one package, encrypted in the app with the key of the family
+  group. Home Assistant does not have the key and cannot read or merge packages.
+- The sync has its own secret address, separate from the one for sensors. The app
+  finds it when it is connected as described above.
+- When someone leaves the group: create a new code in the app, then choose
+  **⋮ › Reconfigure › New address for family sync**. This deletes all packages;
+  invite the remaining members again.
+- Limits: 5 groups, 20 devices per group, 2 MB per package.
+
 The app sends about 5 seconds after a change and every 30 minutes while it is
 open. When it is closed, iOS decides when it runs. Each transfer covers 31 days
 back and 400 days ahead, so Home Assistant keeps working with the right plan in
@@ -97,10 +112,13 @@ actions:
 
 ## Privacy
 
-- The integration only receives. It has no services, no editable calendars and
-  sends nothing to the app or anyone else.
-- The address is a secret like a password: whoever knows it can send plans.
-  Nobody can read plans with it.
+- The integration only answers requests from the app. It has no services, no
+  editable calendars and never contacts anyone itself.
+- Both addresses are secrets like a password. Whoever knows the one for sensors can
+  send plans, but not read them.
+- Family sync: Home Assistant sees the identifiers of group and device, time and size
+  of a package, but no names, shifts or events. Storing and fetching needs a proof
+  derived from the group code, of which only a hash is stored.
 - The last received plan is stored in Home Assistant's own storage and is part of
   its backups. Deleting the integration deletes it.
 - Private events stay in the app. Sick days (own or child) are private by default, so

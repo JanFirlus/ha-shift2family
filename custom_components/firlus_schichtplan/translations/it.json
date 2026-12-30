@@ -7,11 +7,18 @@
       },
       "reconfigure": {
         "title": "Indirizzo del webhook",
-        "description": "Incolla questo indirizzo nell’app.\n\n**A casa e fuori**\n`{external}`\n\n**Solo sulla rete domestica**\n`{internal}`\n\nProteggi questo indirizzo come una password."
+        "description": "Incolla questo indirizzo nell’app.\n\n**A casa e fuori**\n`{external}`\n\n**Solo sulla rete domestica**\n`{internal}`\n\n**Sincronizzazione familiare**\nL’app trova questo indirizzo da sola. Gli altri membri lo ricevono con l’invito dall’app.\n`{sync_external}`\n`{sync_internal}`\n\nTrattali entrambi come una password.",
+        "data": {
+          "reset_sync": "Nuovo indirizzo per la sincronizzazione familiare"
+        },
+        "data_description": {
+          "reset_sync": "Elimina tutti i pacchetti salvati. In seguito tutti i membri devono essere invitati di nuovo, per esempio se qualcuno lascia il gruppo."
+        }
       }
     },
     "abort": {
-      "shown": "Nessuna modifica effettuata."
+      "shown": "Nessuna modifica effettuata.",
+      "sync_reset": "La sincronizzazione familiare ha un nuovo indirizzo. Invita di nuovo i membri nell’app."
     }
   },
   "entity": {

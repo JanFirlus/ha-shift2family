@@ -16,6 +16,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import DOMAIN, FAMILY
+from .family_sync import FamilySync
 from .plan import FORMAT, InvalidPayload, Payload, Plan, merge_common_free, merge_plans, parse_payload
 
 _LOGGER = logging.getLogger(__name__)
@@ -25,9 +26,11 @@ MAX_BYTES = 8 * 1024 * 1024
 class PlanHub:
     """Aktueller Stand aller Geräte, die an diese Integration senden."""
 
-    def __init__(self, hass: HomeAssistant, entry_id: str) -> None:
+    def __init__(self, hass: HomeAssistant, entry_id: str, sync_path: str | None = None) -> None:
         self.hass = hass
         self.entry_id = entry_id
+        self._sync_path = sync_path
+        self.family_sync = FamilySync(hass, entry_id)
         self._store: Store[dict[str, Any]] = Store(hass, 1, f"{DOMAIN}.{entry_id}", private=True)
         self._raw: dict[str, dict[str, Any]] = {}
         self._payloads: dict[str, Payload] = {}
@@ -70,7 +73,11 @@ class PlanHub:
             raw = await request.json()
             # Verbindungstest der App: enthält keinen Plan, ändert und speichert nichts
             if isinstance(raw, dict) and raw.get("format") == FORMAT and raw.get("test") is True:
-                return json_response({"ok": True, "integration": DOMAIN, "plans": 0})
+                answer = {"ok": True, "integration": DOMAIN, "plans": 0}
+                # Nur auf Nachfrage: So findet die verbundene App den Familienabgleich ohne zweites Kopieren
+                if raw.get("sync") is True:
+                    answer["sync_path"] = self._sync_path
+                return json_response(answer)
             payload = parse_payload(raw)
         except (ValueError, RecursionError) as err:
             message = str(err) if isinstance(err, InvalidPayload) else "Kein gültiges JSON"
