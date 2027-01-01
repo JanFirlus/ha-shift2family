@@ -21,34 +21,6 @@
       "sync_reset": "Die Adresse für den Familienabgleich ist neu. Laden Sie die Mitglieder in der App erneut ein."
     }
   },
-  "config_subentries": {
-    "display": {
-      "initiate_flow": {
-        "user": "Display koppeln"
-      },
-      "entry_type": "Wanddisplay",
-      "step": {
-        "user": {
-          "title": "Wanddisplay koppeln",
-          "description": "Das Display zeigt einen sechsstelligen Code. Nach der Freigabe kann es die Übersicht der nächsten sieben Tage lesen: Namen, Schichten und Termine aller übertragenen Personen, ohne Orte und Notizen. Ändern kann es nichts.\n\nZum Widerrufen löschen Sie das Display hier wieder.",
-          "data": {
-            "code": "Code",
-            "name": "Name"
-          },
-          "data_description": {
-            "code": "Gilt zehn Minuten. Geben Sie nur einen Code ein, den Sie selbst auf Ihrem Display sehen.",
-            "name": "Zum Beispiel der Raum, in dem das Display hängt."
-          }
-        }
-      },
-      "error": {
-        "invalid_code": "Dieser Code ist falsch oder abgelaufen. Prüfen Sie die Anzeige auf dem Display."
-      },
-      "abort": {
-        "not_ready": "Shift2Family ist noch nicht bereit. Versuchen Sie es gleich noch einmal."
-      }
-    }
-  },
   "entity": {
     "sensor": {
       "schicht_heute": {
@@ -97,6 +69,23 @@
       "familienplaner": {
         "name": "Familienplaner"
       }
+    }
+  },
+  "services": {
+    "get_overview": {
+      "name": "Übersicht abrufen",
+      "description": "Liefert Schichten, Termine und freie Tage aller übertragenen Personen ab heute, ohne Orte und Notizen. Ändert nichts.",
+      "fields": {
+        "days": {
+          "name": "Tage",
+          "description": "Anzahl der Tage ab heute, höchstens 7."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_ready": {
+      "message": "Shift2Family ist noch nicht bereit."
     }
   }
 }

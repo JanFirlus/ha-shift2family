@@ -21,34 +21,6 @@
       "sync_reset": "Family sync has a new address. Invite the members again in the app."
     }
   },
-  "config_subentries": {
-    "display": {
-      "initiate_flow": {
-        "user": "Pair display"
-      },
-      "entry_type": "Wall display",
-      "step": {
-        "user": {
-          "title": "Pair a wall display",
-          "description": "The display shows a six-digit code. Once approved, it can read the overview of the next seven days: names, shifts and events of everyone transferred, without locations and notes. It cannot change anything.\n\nTo revoke access, delete the display here.",
-          "data": {
-            "code": "Code",
-            "name": "Name"
-          },
-          "data_description": {
-            "code": "Valid for ten minutes. Only enter a code that you can see on your own display.",
-            "name": "For example the room where the display hangs."
-          }
-        }
-      },
-      "error": {
-        "invalid_code": "This code is wrong or has expired. Check what the display shows."
-      },
-      "abort": {
-        "not_ready": "Shift2Family is not ready yet. Try again in a moment."
-      }
-    }
-  },
   "entity": {
     "sensor": {
       "schicht_heute": {
@@ -97,6 +69,23 @@
       "familienplaner": {
         "name": "Family planner"
       }
+    }
+  },
+  "services": {
+    "get_overview": {
+      "name": "Get overview",
+      "description": "Returns shifts, events and days off of everyone transferred, starting today, without locations and notes. Changes nothing.",
+      "fields": {
+        "days": {
+          "name": "Days",
+          "description": "Number of days starting today, at most 7."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_ready": {
+      "message": "Shift2Family is not ready yet."
     }
   }
 }

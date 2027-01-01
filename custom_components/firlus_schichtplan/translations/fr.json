@@ -21,34 +21,6 @@
       "sync_reset": "La synchronisation familiale a une nouvelle adresse. Invitez à nouveau les membres dans l’application."
     }
   },
-  "config_subentries": {
-    "display": {
-      "initiate_flow": {
-        "user": "Associer un écran"
-      },
-      "entry_type": "Écran mural",
-      "step": {
-        "user": {
-          "title": "Associer un écran mural",
-          "description": "L’écran affiche un code à six chiffres. Une fois autorisé, il peut lire l’aperçu des sept prochains jours : noms, postes et rendez-vous de toutes les personnes transmises, sans lieux ni notes. Il ne peut rien modifier.\n\nPour révoquer l’accès, supprimez l’écran ici.",
-          "data": {
-            "code": "Code",
-            "name": "Nom"
-          },
-          "data_description": {
-            "code": "Valable dix minutes. Saisissez uniquement un code que vous voyez vous-même sur votre écran.",
-            "name": "Par exemple la pièce où se trouve l’écran."
-          }
-        }
-      },
-      "error": {
-        "invalid_code": "Ce code est incorrect ou a expiré. Vérifiez l’affichage de l’écran."
-      },
-      "abort": {
-        "not_ready": "Shift2Family n’est pas encore prêt. Réessayez dans un instant."
-      }
-    }
-  },
   "entity": {
     "sensor": {
       "schicht_heute": {
@@ -97,6 +69,23 @@
       "familienplaner": {
         "name": "Planning familial"
       }
+    }
+  },
+  "services": {
+    "get_overview": {
+      "name": "Obtenir l’aperçu",
+      "description": "Renvoie les postes, rendez-vous et jours de repos de toutes les personnes transmises à partir d’aujourd’hui, sans lieux ni notes. Ne modifie rien.",
+      "fields": {
+        "days": {
+          "name": "Jours",
+          "description": "Nombre de jours à partir d’aujourd’hui, 7 au maximum."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_ready": {
+      "message": "Shift2Family n’est pas encore prêt."
     }
   }
 }

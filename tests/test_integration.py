@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 from homeassistant import config_entries
 from homeassistant.components.calendar import CalendarEntityFeature
 from homeassistant.config_entries import ConfigEntryState
+from homeassistant.core import SupportsResponse
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 import pytest
 from pytest_homeassistant_custom_component.common import async_fire_time_changed
@@ -152,14 +153,15 @@ async def test_nur_lesend(hass, post):
     before = json.dumps(PAYLOAD, sort_keys=True)
     _, answer = await post(hook, PAYLOAD)
     assert set(answer) == {"ok", "integration", "plans"}, "Es fließen keine Plandaten zurück"
-    assert DOMAIN not in hass.services.async_services()
+    assert set(hass.services.async_services()[DOMAIN]) == {"get_overview"}
+    assert hass.services.supports_response(DOMAIN, "get_overview") is SupportsResponse.ONLY
     for name in ("calendar.familienplaner", "calendar.thomas_kalender"):
         features = hass.states.get(name).attributes.get("supported_features", 0)
         assert not features & (CalendarEntityFeature.CREATE_EVENT | CalendarEntityFeature.UPDATE_EVENT | CalendarEntityFeature.DELETE_EVENT)
     assert {e.domain for e in er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)} == {"sensor", "binary_sensor", "calendar"}
     assert json.dumps(entry.runtime_data._raw[PAYLOAD["source"]], sort_keys=True) == before
     text = "".join(p.read_text(encoding="utf-8") for p in SOURCE.glob("*.py"))
-    for forbidden in ("ClientSession", "async_get_clientsession", "requests", "httpx", "services.async_register", "async_create_event", "async_update_event", "async_delete_event"):
+    for forbidden in ("ClientSession", "async_get_clientsession", "requests", "httpx", "async_create_event", "async_update_event", "async_delete_event"):
         assert forbidden not in text
 
 
