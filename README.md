@@ -80,6 +80,19 @@ open. When it is closed, iOS decides when it runs. Each transfer covers 31 days
 back and 400 days ahead, so Home Assistant keeps working with the right plan in
 between.
 
+## Wall display
+
+From version 1.5.0 a wall display can read an overview of the next seven days:
+names, shifts and events, without locations and notes. The display needs firmware
+that supports it; the interface is described under [Display API](#display-api).
+
+1. Start the pairing on the display. It shows a six-digit code.
+2. In Home Assistant, open the integration and choose **Pair display**. Enter the code
+   and a name within ten minutes. This needs an administrator.
+
+Each display gets its own read-only access. To revoke it, delete the display under the
+integration. Pairing works only in your home network.
+
 ## Entities
 
 Example for a person called Thomas. Entity IDs are the same in every language and
@@ -112,13 +125,15 @@ actions:
 
 ## Privacy
 
-- The integration only answers requests from the app. It has no services, no
+- The integration only answers requests from the app, the card and paired displays. It has no services, no
   editable calendars and never contacts anyone itself.
 - Both addresses are secrets like a password. Whoever knows the one for sensors can
   send plans, but not read them.
 - Family sync: Home Assistant sees the identifiers of group and device, time and size
   of a package, but no names, shifts or events. Storing and fetching needs a proof
   derived from the group code, of which only a hash is stored.
+- Wall displays: each one has its own token, of which only a hash is stored. It opens the
+  overview and nothing else in Home Assistant. Everyone in front of the display sees it.
 - The last received plan is stored in Home Assistant's own storage and is part of
   its backups. Deleting the integration deletes it.
 - Private events stay in the app. Sick days (own or child) are private by default, so
@@ -132,6 +147,68 @@ actions:
 | No Shift2Family integration found. Check the webhook URL. | Confirm the dialog in Home Assistant with OK, or copy the address again |
 | Outside your home network, use https://. | Use the external `https://` address |
 | This address redirects. Enter the final webhook URL. | Enter the final address, usually `https://` instead of `http://` |
+
+## Display API
+
+All answers are JSON. Errors have the form `{"error": "<code>"}`.
+
+**Pairing**, only from the home network and without login:
+
+| Request | Answer |
+|---|---|
+| `POST /api/firlus_schichtplan/display/pair/start` | `{"device_code": "…", "user_code": "042137", "expires_in": 600, "interval": 5}` |
+| `POST /api/firlus_schichtplan/display/pair/token` with `{"device_code": "…"}` | `{"status": "pending"}`, `{"status": "approved", "token": "…"}` or `{"status": "expired"}` |
+
+Show `user_code`, keep `device_code` secret and ask every `interval` seconds. The token
+has no expiry date. Restarting Home Assistant discards open pairings (`expired`).
+
+**Overview:** `GET /api/firlus_schichtplan/display?days=7` with
+`Authorization: Bearer <token>`; `days` is 1 to 7, starting today. At most 8 KB.
+
+```json
+{
+  "version": 1,
+  "title": "Shift2Family",
+  "now": "2026-03-02T12:00:00+01:00",
+  "updated_at": "2026-03-02T11:42:10+01:00",
+  "persons": [
+    {"name": "Thomas", "short": "TH", "color": "#4E79A7"},
+    {"name": "Anna", "short": "AN", "color": "#F28E2B"}
+  ],
+  "days": [
+    {
+      "date": "2026-03-02",
+      "weekday": 1,
+      "persons": [
+        {"status": "work", "shifts": [{"title": "Nachtschicht", "start": "22:00", "end": "06:00", "color": "#4B5D9B"}]},
+        {"status": "unknown", "shifts": []}
+      ],
+      "events": [{"person": 1, "title": "Messe", "start": "18:00", "end": null}]
+    }
+  ]
+}
+```
+
+- `days[].persons` has the same order as `persons`; `events[].person` is an index into it.
+- `status`: `work` (also business trip, training, educational leave), `free` or `unknown`.
+  `unknown` means that the plan has no entry for this day; do not show it as free.
+- Shifts are listed on the day they start. An `end` not after `start` is on the next day.
+  `start` and `end` are `null` for a shift without times. `color` can be `null`.
+- Events are listed on every day they touch. `start` is `null` if the event began earlier,
+  `end` is `null` if it continues on the next day; both `null` means all day.
+- `weekday` is 1 (Monday) to 7. Times are local times of Home Assistant.
+- `updated_at` is the last transfer from the app, `null` before the first one.
+- To stay within 8 KB, long texts end with `…`, and `more_persons`, `more_events` (per day) and
+  `more_shifts` (per person and day) count what was left out. They are missing if nothing was.
+
+| Status | Code | What the display should do |
+|---|---|---|
+| 400 | `invalid`, `invalid_days` | Fix the request |
+| 401 | `unauthorized` | Access was revoked: pair again |
+| 403 | `local_only` | Pair in the home network |
+| 404 | (no JSON) | Home Assistant is still starting, or the integration is older than 1.5.0: try again later, keep the token |
+| 429 | `too_many` | Ten pairings are open: try again later |
+| 503 | `not_ready` | Try again later, keep the token |
 
 ## Development
 

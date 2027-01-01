@@ -16,6 +16,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import DOMAIN, FAMILY
+from .display import Pairings
 from .family_sync import FamilySync
 from .plan import FORMAT, InvalidPayload, Payload, Plan, merge_common_free, merge_plans, parse_payload
 
@@ -31,6 +32,7 @@ class PlanHub:
         self.entry_id = entry_id
         self._sync_path = sync_path
         self.family_sync = FamilySync(hass, entry_id)
+        self.pairings = Pairings()
         self._store: Store[dict[str, Any]] = Store(hass, 1, f"{DOMAIN}.{entry_id}", private=True)
         self._raw: dict[str, dict[str, Any]] = {}
         self._payloads: dict[str, Payload] = {}

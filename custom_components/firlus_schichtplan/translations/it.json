@@ -21,6 +21,34 @@
       "sync_reset": "La sincronizzazione familiare ha un nuovo indirizzo. Invita di nuovo i membri nell’app."
     }
   },
+  "config_subentries": {
+    "display": {
+      "initiate_flow": {
+        "user": "Associa display"
+      },
+      "entry_type": "Display da parete",
+      "step": {
+        "user": {
+          "title": "Associa un display da parete",
+          "description": "Il display mostra un codice di sei cifre. Una volta autorizzato, può leggere la panoramica dei prossimi sette giorni: nomi, turni e appuntamenti di tutte le persone trasmesse, senza luoghi e note. Non può modificare nulla.\n\nPer revocare l’accesso, elimina qui il display.",
+          "data": {
+            "code": "Codice",
+            "name": "Nome"
+          },
+          "data_description": {
+            "code": "Valido per dieci minuti. Inserisci solo un codice che vedi tu stesso sul tuo display.",
+            "name": "Per esempio la stanza in cui si trova il display."
+          }
+        }
+      },
+      "error": {
+        "invalid_code": "Questo codice è errato o scaduto. Controlla che cosa mostra il display."
+      },
+      "abort": {
+        "not_ready": "Shift2Family non è ancora pronto. Riprova tra un attimo."
+      }
+    }
+  },
   "entity": {
     "sensor": {
       "schicht_heute": {

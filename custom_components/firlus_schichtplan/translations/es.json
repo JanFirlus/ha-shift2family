@@ -21,6 +21,34 @@
       "sync_reset": "La sincronización familiar tiene una dirección nueva. Vuelva a invitar a los miembros en la aplicación."
     }
   },
+  "config_subentries": {
+    "display": {
+      "initiate_flow": {
+        "user": "Vincular pantalla"
+      },
+      "entry_type": "Pantalla de pared",
+      "step": {
+        "user": {
+          "title": "Vincular una pantalla de pared",
+          "description": "La pantalla muestra un código de seis cifras. Una vez autorizada, puede leer el resumen de los próximos siete días: nombres, turnos y citas de todas las personas transferidas, sin lugares ni notas. No puede cambiar nada.\n\nPara revocar el acceso, elimine la pantalla aquí.",
+          "data": {
+            "code": "Código",
+            "name": "Nombre"
+          },
+          "data_description": {
+            "code": "Válido durante diez minutos. Introduzca solo un código que vea usted mismo en su pantalla.",
+            "name": "Por ejemplo, la habitación donde está la pantalla."
+          }
+        }
+      },
+      "error": {
+        "invalid_code": "Este código es incorrecto o ha caducado. Compruebe lo que muestra la pantalla."
+      },
+      "abort": {
+        "not_ready": "Shift2Family aún no está listo. Vuelva a intentarlo en un momento."
+      }
+    }
+  },
   "entity": {
     "sensor": {
       "schicht_heute": {
