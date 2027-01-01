@@ -1,0 +1,9 @@
+get_overview:
+  fields:
+    days:
+      default: 7
+      selector:
+        number:
+          min: 1
+          max: 7
+          mode: box

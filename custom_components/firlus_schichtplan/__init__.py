@@ -6,15 +6,25 @@ from homeassistant.components import webhook
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_WEBHOOK_ID
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.device_registry import DeviceEntry
 from homeassistant.helpers.event import async_track_time_change
+from homeassistant.helpers.typing import ConfigType
 
 from .const import CONF_SYNC_WEBHOOK_ID, DOMAIN, FAMILY, PLATFORMS
 from .family_sync import FamilySync
 from .hub import PlanHub
+from .overview import async_register_action
 from .websocket import async_register
 
 type FirlusConfigEntry = ConfigEntry[PlanHub]
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Registriert die Aktion, auch wenn der Eintrag noch nicht geladen ist."""
+    async_register_action(hass)
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: FirlusConfigEntry) -> bool:

@@ -70,5 +70,22 @@
         "name": "Familienplaner"
       }
     }
+  },
+  "services": {
+    "get_overview": {
+      "name": "Übersicht abrufen",
+      "description": "Liefert Schichten, Termine und freie Tage aller übertragenen Personen ab heute, ohne Orte und Notizen. Ändert nichts.",
+      "fields": {
+        "days": {
+          "name": "Tage",
+          "description": "Anzahl der Tage ab heute, höchstens 7."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_ready": {
+      "message": "Shift2Family ist noch nicht bereit."
+    }
   }
 }

@@ -70,5 +70,22 @@
         "name": "Calendario familiare"
       }
     }
+  },
+  "services": {
+    "get_overview": {
+      "name": "Ottieni panoramica",
+      "description": "Restituisce turni, appuntamenti e giorni liberi di tutte le persone trasmesse a partire da oggi, senza luoghi e note. Non modifica nulla.",
+      "fields": {
+        "days": {
+          "name": "Giorni",
+          "description": "Numero di giorni a partire da oggi, al massimo 7."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_ready": {
+      "message": "Shift2Family non è ancora pronto."
+    }
   }
 }

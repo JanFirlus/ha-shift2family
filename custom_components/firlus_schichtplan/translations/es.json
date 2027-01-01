@@ -70,5 +70,22 @@
         "name": "Calendario familiar"
       }
     }
+  },
+  "services": {
+    "get_overview": {
+      "name": "Obtener resumen",
+      "description": "Devuelve los turnos, las citas y los días libres de todas las personas transferidas a partir de hoy, sin lugares ni notas. No cambia nada.",
+      "fields": {
+        "days": {
+          "name": "Días",
+          "description": "Número de días a partir de hoy, 7 como máximo."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_ready": {
+      "message": "Shift2Family aún no está listo."
+    }
   }
 }

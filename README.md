@@ -110,10 +110,69 @@ actions:
       entity_id: climate.bathroom
 ```
 
+## Weekly overview
+
+From version 1.5.0 the action `firlus_schichtplan.get_overview` returns the next days for
+wall displays, scripts and templates: names, shifts, events and days off, without locations
+and notes. It changes nothing.
+
+| Field | Content |
+|---|---|
+| `days` | 1 to 7 days starting today, default 7 |
+
+```yaml
+action: firlus_schichtplan.get_overview
+data:
+  days: 7
+response_variable: overview
+```
+
+The response has at most 8 KB as JSON, here with one day:
+
+```json
+{
+  "version": 1,
+  "title": "Shift2Family",
+  "now": "2026-03-02T12:00:00+01:00",
+  "updated_at": "2026-03-02T11:42:10+01:00",
+  "persons": [
+    {"name": "Thomas", "short": "TH", "color": "#4E79A7"},
+    {"name": "Anna", "short": "AN", "color": "#F28E2B"}
+  ],
+  "days": [
+    {
+      "date": "2026-03-02",
+      "weekday": 1,
+      "persons": [
+        {"status": "work", "shifts": [{"title": "Nachtschicht", "start": "22:00", "end": "06:00", "color": "#4B5D9B"}]},
+        {"status": "unknown", "shifts": []}
+      ],
+      "events": [{"person": 1, "title": "Messe", "start": "18:00", "end": null, "color": "#C0762B"}]
+    }
+  ]
+}
+```
+
+- `days[].persons` has the same order as `persons`; `events[].person` is an index into it.
+- `status`: `work` (also business trip, training, educational leave), `free` or `unknown`.
+  `unknown` means that the plan does not cover this day; do not show it as free.
+- Shifts are listed on the day they start. An `end` not after `start` is on the next day.
+  `start` and `end` are `null` for a shift without times. During vacation and special leave
+  planned shifts are left out.
+- Events are listed on every day they touch. `start` is `null` if the event began earlier,
+  `end` is `null` if it continues on the next day; both `null` means all day.
+- The color of a person is chosen by the integration, the color of a shift or event comes from
+  the app and can be `null`.
+- `weekday` is 1 (Monday) to 7. Times are local times of Home Assistant.
+- `updated_at` is the last transfer from the app, `null` before the first one.
+- At most six persons. Long texts end with `…`. `more_persons`, `more_events` (per day) and
+  `more_shifts` (per person and day) count what was left out and are missing if nothing was.
+- While the integration is not loaded, the action fails. Keep the last overview and try again.
+
 ## Privacy
 
-- The integration only answers requests from the app. It has no services, no
-  editable calendars and never contacts anyone itself.
+- The integration only answers requests from the app. It has no
+  editable calendars, its only action just reads, and it never contacts anyone itself.
 - Both addresses are secrets like a password. Whoever knows the one for sensors can
   send plans, but not read them.
 - Family sync: Home Assistant sees the identifiers of group and device, time and size

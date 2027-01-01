@@ -70,5 +70,22 @@
         "name": "Family planner"
       }
     }
+  },
+  "services": {
+    "get_overview": {
+      "name": "Get overview",
+      "description": "Returns shifts, events and days off of everyone transferred, starting today, without locations and notes. Changes nothing.",
+      "fields": {
+        "days": {
+          "name": "Days",
+          "description": "Number of days starting today, at most 7."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_ready": {
+      "message": "Shift2Family is not ready yet."
+    }
   }
 }
